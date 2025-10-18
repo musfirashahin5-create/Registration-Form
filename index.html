@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form (Table)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color:  pink;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    table {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;     
+    }
+
+    td {
+      padding: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:disabled {
+      background-color: #aaa;
+      cursor: not-allowed;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="registrationForm">
+    <h2>Registration Form</h2>
+    <table>
+      <tr>
+        <td>Name:</td>
+        <td><input type="text" id="name" placeholder="Enter your name"></td>
+      </tr>
+      <tr>
+        <td colspan="2"><div class="error" id="nameError"></div></td>
+      </tr>
+
+      <tr>
+        <td>Email:</td>
+        <td><input type="email" id="email" placeholder="Enter your email"></td>
+      </tr>
+      <tr>
+        <td colspan="2"><div class="error" id="emailError"></div></td>
+      </tr>
+
+      <tr>
+        <td>Password:</td>
+        <td><input type="password" id="password" placeholder="Enter your password"></td>
+      </tr>
+      <tr>
+        <td colspan="2"><div class="error" id="passwordError"></div></td>
+      </tr>
+
+      <tr>
+        <td colspan="2">
+          <button type="submit" id="submitBtn" disabled>Register</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <script>
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+
+    function validateForm() {
+      let correct = true; 
+
+      // Name validation
+      if (nameInput.value === "") {
+        nameError.textContent = "Name cannot be empty.";
+        correct = false;
+      } else {
+        nameError.textContent = "";
+      }
+
+
+      // Password validation
+      if (passwordInput.value.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters long.";
+        correct = false;
+      } else {
+        passwordError.textContent = "";
+      }
+
+      // Enable/disable submit button
+      submitBtn.disabled = !correct;
+    }
+
+    // Real-time validation using event listeners
+    nameInput.addEventListener('input', validateForm);
+    emailInput.addEventListener('input', validateForm);
+    passwordInput.addEventListener('input', validateForm);
+
+    // Form submit action
+    document.getElementById('registrationForm').addEventListener('submit', function() {
+      alert("🎉 Registration Successful!");
+    });
+  </script>
+
+</body>
+</html>
